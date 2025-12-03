@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: rabbitmq-sample
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+    connection-timeout: 5s
+
+    listener:
+      type: simple
+      simple:
+        acknowledge-mode: auto
+        concurrency: 3
+        max-concurrency: 10
+        prefetch: 10
+        default-requeue-rejected: false
+
+rabbitmq:
+  exchange:
+    name: test.exchange
+  queue:
+    names:
+      - test.queue1
+      - test.queue2
+  routing:
+    key: test.routing.key
